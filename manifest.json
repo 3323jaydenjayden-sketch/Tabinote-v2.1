@@ -1,0 +1,17 @@
+{
+  "name": "旅日手帳 TabiNote",
+  "short_name": "TabiNote",
+  "description": "日系手繪感行程規劃、地圖導航、天氣小卡與旅伴雙幣分帳",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#8C6B4F",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
