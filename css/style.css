@@ -1,0 +1,256 @@
+:root {
+  --outer-bg: #EFE8DC;
+  --paper-bg: #FAF6EE;
+  --paper-dot: #DFD3C3;
+  --ink: #4A3B32;
+  --ink-soft: #847163;
+  --card-bg: #FFFDF8;
+  --surface-muted: #F3ECE0;
+  --border-ink: #6D5849;
+  --border-soft: #CEBDA9;
+  --shadow-paper: #E5DAC8;
+  --input-bg: #FFFDF9;
+  --accent: #8C6B4F;
+  --accent-soft: #C49A6C;
+}
+
+/* 日系護眼夜讀紙（深色模式） */
+html.dark {
+  --outer-bg: #14110F;
+  --paper-bg: #1C1815;
+  --paper-dot: #312923;
+  --ink: #F2EAE0;
+  --ink-soft: #B4A393;
+  --card-bg: #26211D;
+  --surface-muted: #2F2823;
+  --border-ink: #8E7763;
+  --border-soft: #4A3E35;
+  --shadow-paper: #0F0D0B;
+  --input-bg: #1F1B18;
+  --accent: #C49A6C;
+  --accent-soft: #9E7852;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--outer-bg);
+  color: var(--ink);
+  font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  overscroll-behavior-y: none;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+.journal-paper {
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  transition: background-color 0.28s ease;
+}
+
+/* 響應式主容器：手機維持單欄，平板／桌機平滑展開 */
+#app-shell {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 100vh;
+}
+
+.sketch-card {
+  background-color: var(--card-bg);
+  border: 1.8px solid var(--border-ink);
+  border-radius: 16px 14px 18px 15px / 15px 17px 14px 16px;
+  box-shadow: 3px 3px 0px var(--shadow-paper);
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.28s ease;
+}
+.sketch-card:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 4px 5px 0px var(--shadow-paper);
+}
+
+.sketch-btn {
+  border: 1.8px solid var(--border-ink);
+  border-radius: 14px 12px 15px 13px;
+  box-shadow: 2px 2px 0px var(--shadow-paper);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.2s ease;
+}
+.sketch-btn:active {
+  transform: translate(1.5px, 1.5px) scale(0.97);
+  box-shadow: 0.5px 0.5px 0px var(--shadow-paper);
+}
+
+.sketch-input {
+  background-color: var(--input-bg);
+  border: 1.6px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.6rem 0.85rem;
+  color: var(--ink);
+  width: 100%;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.28s ease;
+}
+.sketch-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.25);
+}
+
+/* 紙膠帶裝飾與互動微傾 */
+.washi-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 68px;
+  height: 17px;
+  opacity: 0.84;
+  border-left: 2px dashed rgba(255, 255, 255, 0.65);
+  border-right: 2px dashed rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sketch-card:hover .washi-tape {
+  transform: translateX(-50%) rotate(1deg) scale(1.04);
+}
+
+/* 登機證圓缺口與小飛機滑行 */
+.ticket-notch-left, .ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background-color: var(--paper-bg);
+  border: 1.8px solid var(--border-ink);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.ticket-notch-left { left: -10px; clip-path: inset(0 0 0 48%); }
+.ticket-notch-right { right: -10px; clip-path: inset(0 48% 0 0); }
+
+.flight-plane-icon {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sketch-card:hover .flight-plane-icon {
+  transform: translateX(6px) scale(1.12);
+}
+
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.4px dashed currentColor;
+  letter-spacing: 0.03em;
+}
+
+.dashed-divider { border-top: 1.5px dashed var(--border-soft); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+
+/* 深色模式下自動適配原本淺色實用類 */
+html.dark .bg-\[\#FFFDF8\],
+html.dark .bg-white { background-color: var(--card-bg) !important; }
+html.dark .bg-\[\#FAF6EE\],
+html.dark .bg-\[\#FAF6EE\]\/95 { background-color: rgba(28, 24, 21, 0.94) !important; }
+html.dark .bg-\[\#F3ECE0\],
+html.dark .bg-\[\#EFE7DA\],
+html.dark .bg-\[\#F5EDE0\] { background-color: var(--surface-muted) !important; }
+html.dark .text-ink { color: var(--ink) !important; }
+html.dark .text-inkLight { color: var(--ink-soft) !important; }
+html.dark .journal-map .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+/* ==================== 手帳動畫系統 ==================== */
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes stampPop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.22) rotate(-6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes toastSlide {
+  0% { opacity: 0; transform: translate(-50%, -14px) scale(0.94); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5); }
+}
+
+.animate-pop { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tab-panel:not(.hidden) { animation: tabFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.card-stagger {
+  animation: cardRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 42ms);
+}
+.stamp-checked { animation: stampPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.toast-active { animation: toastSlide 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--surface-muted) 25%, var(--paper-bg) 50%, var(--surface-muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 90;
+  animation: confettiFall 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 桌機雙欄：行程清單與地圖並排顯示 */
+@media (min-width: 960px) {
+  .desktop-split-itinerary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .desktop-split-itinerary #itinerary-list-view,
+  .desktop-split-itinerary #itinerary-map-view {
+    display: block !important;
+  }
+  .desktop-split-itinerary #itinerary-map-view {
+    position: sticky;
+    top: 5.5rem;
+  }
+  .desktop-view-toggle { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
